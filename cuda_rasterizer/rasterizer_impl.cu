@@ -174,6 +174,7 @@ CudaRasterizer::ImageState CudaRasterizer::ImageState::fromChunk(char*& chunk, s
 	ImageState img;
 	obtain(chunk, img.n_contrib, N, 128);
 	obtain(chunk, img.ranges, N, 128);
+	obtain(chunk, img.ray_operations, N, 128);
 	return img;
 }
 
@@ -331,6 +332,7 @@ int CudaRasterizer::Rasterizer::forward(
 		geomState.conic_opacity,
 		out_alpha,
 		imgState.n_contrib,
+		imgState.ray_operations,
 		background,
 		out_color,
 		out_depth), debug)

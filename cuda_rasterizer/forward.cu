@@ -270,6 +270,7 @@ renderCUDA(
 	const float4* __restrict__ conic_opacity,
 	float* __restrict__ out_alpha,
 	uint32_t* __restrict__ n_contrib,
+	uint32_t* __restrict__ ray_operations,
 	const float* __restrict__ bg_color,
 	float* __restrict__ out_color,
 	float* __restrict__ out_depth)
@@ -371,6 +372,7 @@ renderCUDA(
 	{
 		out_alpha[pix_id] = 1 - T;
 		n_contrib[pix_id] = last_contributor;
+		ray_operations[pix_id] = contributor;
 		for (int ch = 0; ch < CHANNELS; ch++)
 			out_color[ch * H * W + pix_id] = C[ch] + T * bg_color[ch];
 		out_depth[pix_id] = D;
@@ -388,6 +390,7 @@ void FORWARD::render(
 	const float4* conic_opacity,
 	float* out_alpha,
 	uint32_t* n_contrib,
+	uint32_t* ray_operations,
 	const float* bg_color,
 	float* out_color,
 	float* out_depth)
@@ -402,6 +405,7 @@ void FORWARD::render(
 		conic_opacity,
 		out_alpha,
 		n_contrib,
+		ray_operations,
 		bg_color,
 		out_color,
 		out_depth);

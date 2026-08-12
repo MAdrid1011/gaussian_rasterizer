@@ -59,6 +59,7 @@ namespace FORWARD
 		const float4* conic_opacity,
 		float* out_alpha,
 		uint32_t* n_contrib,
+		uint32_t* ray_operations,
 		const float* bg_color,
 		float* out_color,
 		float* out_depth);
