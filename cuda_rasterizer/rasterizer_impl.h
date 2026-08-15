@@ -48,6 +48,7 @@ namespace CudaRasterizer
 		uint2* ranges;
 		uint32_t* n_contrib;
 		uint32_t* ray_operations;
+		uint32_t* blended_ray_operations;
 
 		static ImageState fromChunk(char*& chunk, size_t N);
 	};

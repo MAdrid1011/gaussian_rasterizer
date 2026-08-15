@@ -271,6 +271,7 @@ renderCUDA(
 	float* __restrict__ out_alpha,
 	uint32_t* __restrict__ n_contrib,
 	uint32_t* __restrict__ ray_operations,
+	uint32_t* __restrict__ blended_ray_operations,
 	const float* __restrict__ bg_color,
 	float* __restrict__ out_color,
 	float* __restrict__ out_depth)
@@ -303,6 +304,7 @@ renderCUDA(
 	float T = 1.0f;
 	uint32_t contributor = 0;
 	uint32_t last_contributor = 0;
+	uint32_t blended_contributor = 0;
 	float C[CHANNELS] = { 0 };
 	float D = 0;
 
@@ -353,6 +355,7 @@ renderCUDA(
 				done = true;
 				continue;
 			}
+			blended_contributor++;
 
 			// Eq. (3) from 3D Gaussian splatting paper.
 			for (int ch = 0; ch < CHANNELS; ch++)
@@ -373,6 +376,7 @@ renderCUDA(
 		out_alpha[pix_id] = 1 - T;
 		n_contrib[pix_id] = last_contributor;
 		ray_operations[pix_id] = contributor;
+		blended_ray_operations[pix_id] = blended_contributor;
 		for (int ch = 0; ch < CHANNELS; ch++)
 			out_color[ch * H * W + pix_id] = C[ch] + T * bg_color[ch];
 		out_depth[pix_id] = D;
@@ -391,6 +395,7 @@ void FORWARD::render(
 	float* out_alpha,
 	uint32_t* n_contrib,
 	uint32_t* ray_operations,
+	uint32_t* blended_ray_operations,
 	const float* bg_color,
 	float* out_color,
 	float* out_depth)
@@ -406,6 +411,7 @@ void FORWARD::render(
 		out_alpha,
 		n_contrib,
 		ray_operations,
+		blended_ray_operations,
 		bg_color,
 		out_color,
 		out_depth);
